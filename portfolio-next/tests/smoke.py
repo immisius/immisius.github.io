@@ -20,7 +20,9 @@ with sync_playwright() as p:
         assert page.get_by_text('統計検定 データサイエンスエキスパート（DSエキスパート）',exact=True).is_visible()
         assert page.get_by_text('G検定',exact=True).is_visible()
         assert page.locator('.timeline-item').count()==1
-        assert page.locator('.experience-duties li').count()==8
+        assert page.locator('.experience-duties li').count()==7
+        assert page.get_by_text('顧客データ分析・セグメンテーションに基づくターゲティングと施策の最適化',exact=True).count()==0
+        assert page.get_by_text('Customer analytics and segmentation for targeting and campaign optimization',exact=True).count()==0
         assert page.locator('#projects').count()==0
         assert page.locator('a[href="#projects"]').count()==0
         assert page.locator('.competition-links a').count()==2

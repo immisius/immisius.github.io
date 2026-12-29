@@ -41,7 +41,6 @@ export const experience = [
     {ja:"事業KPI向上に向けたキャンペーンの設計・効果検証および改善提案",en:"Campaign design, effectiveness measurement, and improvement recommendations aligned with business KPIs"},
     {ja:"統計モデルに基づく顧客生涯価値（LTV）の算出、LTVを指標とした効果測定およびLTV向上に向けた戦略立案",en:"Estimating customer lifetime value (LTV) using statistical models, measuring effectiveness using LTV, and developing strategies to increase LTV"},
     {ja:"因果推論・統計モデリングを活用したマーケティング施策の増分効果推定",en:"Estimating incremental marketing impact using causal inference and statistical modeling"},
-    {ja:"顧客データ分析・セグメンテーションに基づくターゲティングと施策の最適化",en:"Customer analytics and segmentation for targeting and campaign optimization"},
     {ja:"顧客特性や施策への反応を踏まえた配信戦略最適化アルゴリズムの設計",en:"Designing algorithms to optimize campaign delivery strategies based on customer characteristics and campaign response"},
     {ja:"時系列分析・要因分析によるKPIの変動把握と意思決定支援",en:"Time-series and driver analysis to interpret KPI changes and support decision-making"},
     {ja:"データ分析基盤・BIを活用したKPIモニタリングと可視化",en:"KPI monitoring and visualization using analytics platforms and business intelligence tools"},
