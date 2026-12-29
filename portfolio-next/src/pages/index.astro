@@ -1,12 +1,11 @@
 ---
 import '../styles/global.css';
 import T from '../components/T.astro';
-import {profile,publications,experience,education,credentials,competition,projects} from '../data/portfolio';
+import {profile,publications,experience,education,credentials,competition} from '../data/portfolio';
 const nav = [
   {id:'research',ja:'研究業績',en:'Research'},
   {id:'experience',ja:'職歴',en:'Experience'},
   {id:'education',ja:'学歴・資格',en:'Education'},
-  {id:'projects',ja:'開発',en:'Projects'},
 ];
 ---
 <!doctype html>
@@ -14,7 +13,7 @@ const nav = [
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="遠藤洸亮のポートフォリオ。データマーケティング、自然言語処理、マルチモーダルAIの研究と開発。" />
+<meta name="description" content="遠藤洸亮のポートフォリオ。データマーケティング、自然言語処理、マルチモーダルAIの研究と実務。" />
 <meta name="theme-color" content="#f7f8f8" />
 <link rel="canonical" href="https://immisius.github.io/" />
 <title>遠藤 洸亮 | Kosuke Endo</title>
@@ -87,7 +86,7 @@ const nav = [
     <div class="section-intro">
       <p class="eyebrow">EXPERIENCE</p>
       <h2><T ja="職歴" en="Experience"/></h2>
-      <p><T ja="金融分野での実務、および学生時代の経験。" en="Professional experience in finance, and previous roles."/></p>
+      <p><T ja="金融分野でのデータマーケティング実務。" en="Professional experience in financial-sector data marketing."/></p>
     </div>
     <div class="timeline">
       {experience.map(e=><article class="timeline-item">
@@ -96,6 +95,7 @@ const nav = [
         <h3><T ja={e.name.ja} en={e.name.en}/></h3>
         <p class="role"><T ja={e.role.ja} en={e.role.en}/></p>
         <p class="detail"><T ja={e.description.ja} en={e.description.en}/></p>
+        <ul class="experience-duties">{e.duties.map(d=><li><T ja={d.ja} en={d.en}/></li>)}</ul>
       </article>)}
     </div>
   </section>
@@ -123,17 +123,6 @@ const nav = [
     <div class="competition-links">{competition.map(c=><a href={c.url} target="_blank" rel="noopener noreferrer">{c.label} <span aria-hidden="true">↗</span></a>)}</div>
   </section>
 
-  <section id="projects" class="section">
-    <div class="section-intro"><p class="eyebrow">PROJECTS</p><h2><T ja="個人開発" en="Selected projects"/></h2><p><T ja="学習や日常の課題解決を目的とした、学生時代からの個人プロジェクト。" en="Personal projects created to learn and solve everyday problems."/></p></div>
-    <div class="project-grid">{projects.map(p=><article class="project-card">
-      <p class="paper-area">{p.tag}</p>
-      <h3>{p.title}</h3>
-      <p><T ja={p.summary.ja} en={p.summary.en}/></p>
-      <a href={p.url} target="_blank" rel="noopener noreferrer" class="text-link" aria-label={p.title+' on GitHub'}>GitHub <span aria-hidden="true">↗</span></a>
-    </article>)}</div>
-    <a href={profile.links[0].url} target="_blank" rel="noopener noreferrer" class="text-link mt-5 inline-flex"><T ja="すべてのリポジトリ" en="All repositories"/> <span aria-hidden="true">↗</span></a>
-  </section>
-
   <section class="contact section" id="contact">
     <div><p class="eyebrow">CONTACT</p><h2><T ja="お問い合わせ" en="Get in touch"/></h2><p><T ja="研究・データサイエンス・技術に関するご連絡はこちらから。" en="For questions about research, data science, or technology."/></p></div>
     <div class="contact-links">{profile.links.map(l=><a class="outline-button" href={l.url} target={l.url.startsWith('mailto:')?undefined:'_blank'} rel="noopener noreferrer">{l.label} <span aria-hidden="true">↗</span></a>)}</div>
@@ -152,8 +141,8 @@ const nav = [
   };
   document.querySelectorAll('[data-set-language]').forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.setLanguage,true)));
   setLanguage(new URLSearchParams(location.search).get('lang')==='en'?'en':'ja',false);
-  const legacy={'#/home':'top','#/education':'education','#/experience':'experience','#/projects':'projects','#/contact':'contact','#/':'top'};
-  function redirectLegacy(){ const id=legacy[location.hash]; if(id){location.hash=id;} }
+  const legacy={'#/home':'top','#/education':'education','#/experience':'experience','#/projects':'top','#/contact':'contact','#/':'top'};
+  function redirectLegacy(){ const id=location.hash==='#projects'?'top':legacy[location.hash]; if(id){location.hash=id;} }
   redirectLegacy();
   window.addEventListener('hashchange',redirectLegacy);
 })();

@@ -15,7 +15,18 @@ with sync_playwright() as p:
         assert page.locator('html').get_attribute('lang')=='ja'
         assert page.locator('.paper').count()==2
         assert page.get_by_text('三菱UFJ銀行',exact=True).is_visible()
-        assert page.locator('.credential-card h4 [data-language=ja]').first.is_visible()
+        assert page.locator('.credential-card').count()==5
+        assert page.get_by_text('統計検定 準1級',exact=True).is_visible()
+        assert page.get_by_text('統計検定 データサイエンスエキスパート（DSエキスパート）',exact=True).is_visible()
+        assert page.get_by_text('G検定',exact=True).is_visible()
+        assert page.locator('.timeline-item').count()==1
+        assert page.locator('.experience-duties li').count()==6
+        assert page.locator('#projects').count()==0
+        assert page.locator('a[href="#projects"]').count()==0
+        assert page.locator('.competition-links a').count()==2
+        for obsolete in ('IPDefine','家庭教師','SIGNATE','Nishika','Grades2pdfonTitech','PrivateOrPublic','EnglishWordbook','YouTube Summarizer'):
+            assert obsolete not in page.locator('body').inner_text()
+        assert page.get_by_text('エビデンスに基づくマーケティング（EBM）の考え方を活用した戦略立案',exact=True).is_visible()
         assert page.get_by_text('修士課程修了',exact=True).is_visible()
         assert page.get_by_text('バナー広告における画像と広告コピーの評価ベンチマーク構築',exact=True).is_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -24,6 +35,8 @@ with sync_playwright() as p:
         assert page.locator('html').get_attribute('lang')=='en'
         assert page.get_by_text('Building a benchmark for evaluating banner images and advertising copy',exact=True).is_visible()
         assert page.get_by_text('MUFG Bank',exact=True).is_visible()
+        assert page.get_by_text('Statistics Certification – Data Science Expert',exact=True).is_visible()
+        assert page.get_by_text('Marketing strategy development informed by evidence-based marketing (EBM)',exact=True).is_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path=f'/tmp/portfolio-{label}-en.png',full_page=True)
         page.locator('nav').get_by_role('link',name='Education',exact=True).click()
@@ -31,7 +44,7 @@ with sync_playwright() as p:
         page.get_by_role('button',name='JA',exact=True).click()
         assert page.locator('html').get_attribute('lang')=='ja'
         page.goto(file+'#/projects')
-        page.wait_for_function("location.hash === '#projects'")
+        page.wait_for_function("location.hash === '#top'")
         assert not errors, errors
         internal=page.locator('a[href^="#"]').evaluate_all('(els)=>els.map(el=>el.getAttribute("href"))')
         for target in internal:

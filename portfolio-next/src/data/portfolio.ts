@@ -36,27 +36,27 @@ export const publications = [
   },
 ];
 export const experience = [
-  {period:{ja:'2025年4月 – 現在',en:'Apr 2025 – Present'}, name:{ja:'三菱UFJ銀行',en:'MUFG Bank'}, role:{ja:'データマーケティング',en:'Data Marketing'}, description:{ja:'金融領域のデータ分析・マーケティング施策の効果検証などに携わっています。',en:'Working in financial-sector data analytics and marketing effectiveness measurement.'}, current:true},
-  {period:{ja:'2021年4月 開始',en:'Started Apr 2021'}, name:{ja:'IPDefine Ltd.',en:'IPDefine Ltd.'}, role:{ja:'ソフトウェアエンジニア インターン',en:'Software Engineer Intern'}, description:{ja:'ソフトウェア開発のインターンシップ。',en:'Software engineering internship.'},current:false},
-  {period:{ja:'2019 – 2021',en:'2019 – 2021'}, name:{ja:'家庭教師・塾講師',en:'Private tutoring & teaching'}, role:{ja:'数学・物理などの理数系科目',en:'Mathematics, physics & science'}, description:{ja:'家庭教師、英才個別指導学院、個別指導のトライで中高生を指導。',en:'Tutored secondary-school students privately and at Eisai and Try.'},current:false},
+  {period:{ja:'2025年4月 – 現在',en:'Apr 2025 – Present'}, name:{ja:'三菱UFJ銀行',en:'MUFG Bank'}, role:{ja:'データマーケティング',en:'Data Marketing'}, description:{ja:"金融領域において、データに基づくマーケティング戦略・施策の企画から効果検証、改善まで携わっています。",en:"Working across data-driven marketing strategy, campaign planning, effectiveness measurement, and improvement in the financial sector."}, current:true, duties:[
+    {ja:"エビデンスに基づくマーケティング（EBM）の考え方を活用した戦略立案",en:"Marketing strategy development informed by evidence-based marketing (EBM)"},
+    {ja:"事業KPI向上に向けたキャンペーンの設計・効果検証および改善提案",en:"Campaign design, effectiveness measurement, and improvement recommendations aligned with business KPIs"},
+    {ja:"因果推論・統計モデリングを活用したマーケティング施策の増分効果推定",en:"Estimating incremental marketing impact using causal inference and statistical modeling"},
+    {ja:"顧客データ分析・セグメンテーションに基づくターゲティングと施策の最適化",en:"Customer analytics and segmentation for targeting and campaign optimization"},
+    {ja:"時系列分析・要因分析によるKPIの変動把握と意思決定支援",en:"Time-series and driver analysis to interpret KPI changes and support decision-making"},
+    {ja:"データ分析基盤・BIを活用したKPIモニタリングと可視化",en:"KPI monitoring and visualization using analytics platforms and business intelligence tools"},
+  ]},
 ];
 export const education = [
   {period:'2023 – 2025',degree:{ja:'修士課程修了',en:'Master’s program completed'}, school:{ja:'東京科学大学（旧 東京工業大学）',en:'Institute of Science Tokyo (formerly Tokyo Tech)'}, detail:{ja:'情報理工学院 情報工学系 知能情報コース / 岡崎研究室',en:'School of Computing, Computer Science, Artificial Intelligence / Okazaki Laboratory'}, subject:{ja:'自然言語処理・マルチモーダルAI・広告画像とコピーの評価',en:'NLP, multimodal AI, and evaluation of advertising images and copy'}},
   {period:'2019 – 2023',degree:{ja:'学士課程卒業',en:'Bachelor’s program completed'}, school:{ja:'東京工業大学',en:'Tokyo Institute of Technology'}, detail:{ja:'情報理工学院 情報工学系 / 岡崎研究室',en:'School of Computing, Computer Science / Okazaki Laboratory'}, subject:{ja:'機械学習・自然言語処理・画像キャプション生成',en:'Machine learning, NLP, and image captioning'}},
 ];
 export const credentials = [
+  {name:{ja:"統計検定 準1級",en:"Statistics Certification, Grade Pre-1"},value:{ja:"合格",en:"Passed"},issuer:{ja:"統計検定",en:"Japan Statistical Society Certificate"}},
+  {name:{ja:"統計検定 データサイエンスエキスパート（DSエキスパート）",en:"Statistics Certification – Data Science Expert"},value:{ja:"合格",en:"Passed"},issuer:{ja:"統計検定",en:"Japan Statistical Society Certificate"}},
+  {name:{ja:"G検定",en:"JDLA Deep Learning for GENERAL"},value:{ja:"合格",en:"Passed"},issuer:{ja:"日本ディープラーニング協会 / 2025年第6回",en:"JDLA / 2025, Session 6"}},
   {name:{ja:'TOEIC L&R',en:'TOEIC L&R'},value:'865',issuer:{ja:'ETS / 公開済みスコア',en:'ETS / Previously reported score'}},
   {name:{ja:'深層生成モデルサマースクール',en:'Deep Generative Models Summer School'},value:{ja:'修了',en:'Completed'},issuer:{ja:'東京大学 松尾研究室',en:'Matsuo Lab, The University of Tokyo'}},
 ];
 export const competition = [
   {label:'AtCoder',url:'https://atcoder.jp/users/immisius'},
   {label:'Kaggle',url:'https://www.kaggle.com/immisius'},
-  {label:'SIGNATE',url:'https://signate.jp/users/110232'},
-  {label:'Nishika',url:'https://competition.nishika.com/users/YZrBgeo5KRVjqJmx'},
-];
-export const projects = [
-  {title:'Grades2pdfonTitech',tag:'Utility',summary:{ja:'大学の成績表から個人情報等を取り除き、共有しやすい形式に整えるツール。',en:'A utility for preparing university transcripts for sharing by removing selected personal and administrative information.'},url:'https://github.com/immisius/Grades2pdfonTitech'},
-  {title:'PrivateOrPublic',tag:'Machine Learning',summary:{ja:'架空の大学名から国立・公立・私立の分類を行う機械学習Webアプリ。',en:'A machine-learning web app that classifies fictional Japanese university names as national, public, or private.'},url:'https://github.com/immisius/PrivateOrPublic'},
-  {title:'EnglishWordbook',tag:'Learning Tool',summary:{ja:'登録した英単語を管理し、CSV形式で出力できる英単語帳。',en:'An English vocabulary manager with CSV export.'},url:'https://github.com/immisius/EnglishWordbook'},
-  {title:'YouTube Summarizer',tag:'NLP / Prototype',summary:{ja:'動画字幕を利用した要約のプロトタイプ。公開リポジトリで取り組みを紹介。',en:'A prototype exploring summarization from video subtitles.'},url:'https://github.com/immisius/SUtube'},
 ];
