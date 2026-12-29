@@ -20,13 +20,15 @@ with sync_playwright() as p:
         assert page.get_by_text('統計検定 データサイエンスエキスパート（DSエキスパート）',exact=True).is_visible()
         assert page.get_by_text('G検定',exact=True).is_visible()
         assert page.locator('.timeline-item').count()==1
-        assert page.locator('.experience-duties li').count()==6
+        assert page.locator('.experience-duties li').count()==8
         assert page.locator('#projects').count()==0
         assert page.locator('a[href="#projects"]').count()==0
         assert page.locator('.competition-links a').count()==2
         for obsolete in ('IPDefine','家庭教師','SIGNATE','Nishika','Grades2pdfonTitech','PrivateOrPublic','EnglishWordbook','YouTube Summarizer'):
             assert obsolete not in page.locator('body').inner_text()
         assert page.get_by_text('エビデンスに基づくマーケティング（EBM）の考え方を活用した戦略立案',exact=True).is_visible()
+        assert page.get_by_text('統計モデルに基づく顧客生涯価値（LTV）の算出、LTVを指標とした効果測定およびLTV向上に向けた戦略立案',exact=True).is_visible()
+        assert page.get_by_text('顧客特性や施策への反応を踏まえた配信戦略最適化アルゴリズムの設計',exact=True).is_visible()
         assert page.get_by_text('修士課程修了',exact=True).is_visible()
         assert page.get_by_text('バナー広告における画像と広告コピーの評価ベンチマーク構築',exact=True).is_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -37,6 +39,8 @@ with sync_playwright() as p:
         assert page.get_by_text('MUFG Bank',exact=True).is_visible()
         assert page.get_by_text('Statistics Certification – Data Science Expert',exact=True).is_visible()
         assert page.get_by_text('Marketing strategy development informed by evidence-based marketing (EBM)',exact=True).is_visible()
+        assert page.get_by_text('Estimating customer lifetime value (LTV) using statistical models, measuring effectiveness using LTV, and developing strategies to increase LTV',exact=True).is_visible()
+        assert page.get_by_text('Designing algorithms to optimize campaign delivery strategies based on customer characteristics and campaign response',exact=True).is_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path=f'/tmp/portfolio-{label}-en.png',full_page=True)
         page.locator('nav').get_by_role('link',name='Education',exact=True).click()
