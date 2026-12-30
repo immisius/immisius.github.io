@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 file = (Path(__file__).resolve().parents[1] / 'dist/index.html').as_uri()
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None, args=['--no-sandbox'])
-    for width, height, label in [(1440,1000,'desktop'),(390,844,'mobile')]:
+    for width, height, label in [(1440,1000,'desktop'),(768,1024,'tablet'),(390,844,'mobile')]:
         page = browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
         errors=[]
         page.on('pageerror',lambda error: errors.append(str(error)))
@@ -15,7 +15,19 @@ with sync_playwright() as p:
         assert page.locator('html').get_attribute('lang')=='ja'
         assert page.locator('.paper').count()==2
         assert page.get_by_text('三菱UFJ銀行',exact=True).is_visible()
-        assert page.locator('.credential-card').count()==5
+        assert page.locator('.credential-card').count()==6
+        assert page.locator('#credentials').get_by_role('heading',name='応用情報技術者試験（AP）',exact=True).is_visible()
+        assert page.locator('#career #experience .timeline-item').count()==1
+        assert page.locator('#career #education .timeline-item').count()==2
+        assert page.locator('main > section').evaluate_all('(els)=>els.map(e=>e.id)')==['top','skills','career','credentials','research','materials','hobbies','contact']
+        assert page.locator('nav a').evaluate_all('(els)=>els.map(e=>e.getAttribute("href"))')==['#skills','#career','#credentials','#research','#materials','#hobbies']
+        assert page.locator('#materials').get_by_role('heading',name='勉強会資料',exact=True).is_visible()
+        if page.locator('#materials .material-card').count()==0:
+            assert page.locator('#materials .material-empty').get_by_text('公開資料はまだありません。',exact=True).is_visible()
+            assert page.locator('#materials a').count()==0
+        else:
+            assert page.locator('#materials .material-empty').count()==0
+            assert page.locator('#materials .material-card').count()==page.locator('#materials .material-card a[href]').count()
         assert page.locator('#hobbies .fan-card').count()==1
         assert page.locator('#hobbies').get_by_role('heading',name='大宮アルディージャ',exact=True).is_visible()
         assert page.get_by_role('link',name='大宮アルディージャ サポーター',exact=True).is_visible()
@@ -31,7 +43,7 @@ with sync_playwright() as p:
         assert page.get_by_text('統計検定 準1級',exact=True).is_visible()
         assert page.get_by_text('統計検定 データサイエンスエキスパート（DSエキスパート）',exact=True).is_visible()
         assert page.get_by_text('G検定',exact=True).is_visible()
-        assert page.locator('.timeline-item').count()==1
+        assert page.locator('#career .timeline-item').count()==3
         assert page.locator('.experience-duties li').count()==7
         assert page.get_by_text('顧客データ分析・セグメンテーションに基づくターゲティングと施策の最適化',exact=True).count()==0
         assert page.get_by_text('Customer analytics and segmentation for targeting and campaign optimization',exact=True).count()==0
@@ -63,6 +75,11 @@ with sync_playwright() as p:
         assert page.locator('#skills').get_by_text('Marketing Science',exact=True).is_visible()
         assert page.locator('#skills').get_by_text('Campaign delivery optimization',exact=True).is_visible()
         assert page.get_by_text('Statistics Certification – Data Science Expert',exact=True).is_visible()
+        assert page.locator('#credentials').get_by_role('heading',name='Applied Information Technology Engineer Examination (AP)',exact=True).is_visible()
+        assert page.get_by_role('heading',name='Career & education',exact=True).is_visible()
+        assert page.get_by_role('heading',name='Study materials',exact=True).is_visible()
+        if page.locator('#materials .material-card').count()==0:
+            assert page.locator('#materials .material-empty').get_by_text('No materials have been published yet.',exact=True).is_visible()
         assert page.locator('#hobbies').get_by_role('heading',name='Omiya Ardija',exact=True).is_visible()
         assert page.get_by_role('link',name='Omiya Ardija supporter',exact=True).is_visible()
         assert page.locator('#hobbies').get_by_role('heading',name='Football & futsal',exact=True).is_visible()
@@ -78,12 +95,22 @@ with sync_playwright() as p:
         page.screenshot(path=f'/tmp/portfolio-{label}-en.png',full_page=True)
         page.locator('nav').get_by_role('link',name='Skills',exact=True).click()
         assert page.evaluate('location.hash')=='#skills'
-        page.locator('nav').get_by_role('link',name='Education',exact=True).click()
-        assert page.evaluate('location.hash')=='#education'
+        page.locator('nav').get_by_role('link',name='Career',exact=True).click()
+        assert page.evaluate('location.hash')=='#career'
+        page.locator('nav').get_by_role('link',name='Credentials',exact=True).click()
+        assert page.evaluate('location.hash')=='#credentials'
+        page.locator('nav').get_by_role('link',name='Materials',exact=True).click()
+        assert page.evaluate('location.hash')=='#materials'
         page.locator('nav').get_by_role('link',name='Hobbies',exact=True).click()
         assert page.evaluate('location.hash')=='#hobbies'
         page.get_by_role('button',name='JA',exact=True).click()
         assert page.locator('html').get_attribute('lang')=='ja'
+        page.goto(file+'#/education')
+        page.wait_for_function("location.hash === '#education'")
+        assert page.locator('#career #education').count()==1
+        page.goto(file+'#/experience')
+        page.wait_for_function("location.hash === '#experience'")
+        assert page.locator('#career #experience').count()==1
         page.goto(file+'#/projects')
         page.wait_for_function("location.hash === '#top'")
         assert not errors, errors
