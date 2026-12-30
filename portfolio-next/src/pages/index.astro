@@ -1,10 +1,11 @@
 ---
 import '../styles/global.css';
 import T from '../components/T.astro';
-import {profile,publications,experience,education,credentials,competition} from '../data/portfolio';
+import {profile,publications,experience,skills,education,credentials,competition} from '../data/portfolio';
 const nav = [
   {id:'research',ja:'研究業績',en:'Research'},
   {id:'experience',ja:'職歴',en:'Experience'},
+  {id:'skills',ja:'スキル',en:'Skills'},
   {id:'education',ja:'学歴・資格',en:'Education'},
 ];
 ---
@@ -65,7 +66,7 @@ const nav = [
     <div class="section-intro">
       <p class="eyebrow">RESEARCH</p>
       <h2><T ja="研究業績" en="Publications"/></h2>
-      <p><T ja="言語処理学会での発表論文。画像と言語の関係、生成モデルの頑健性に関する研究。" en="Conference papers on the relationship between images and language, and the robustness of generative models."/></p>
+      <p><T ja="言語処理学会での発表論文。画像と言語の関係、生成モデルの頑健性に関する研究。" en="Conference papers on the relationship between images and language, and the robustness of generative models. English titles are translated from the original Japanese titles."/></p>
     </div>
     <div class="paper-list">{publications.map(p=>
       <article class="paper">
@@ -96,6 +97,16 @@ const nav = [
         <p class="role"><T ja={e.role.ja} en={e.role.en}/></p>
         <p class="detail"><T ja={e.description.ja} en={e.description.en}/></p>
         <ul class="experience-duties">{e.duties.map(d=><li><T ja={d.ja} en={d.en}/></li>)}</ul>
+      </article>)}
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="section-intro"><h2><T ja="専門領域・スキル" en="Expertise & skills"/></h2></div>
+    <div class="skills-grid">
+      {skills.map(g=><article class="skill-card">
+        <h3><T ja={g.name.ja} en={g.name.en}/></h3>
+        <ul class="skill-tags">{g.items.map(i=><li class="tag"><T ja={i.ja} en={i.en}/></li>)}</ul>
       </article>)}
     </div>
   </section>

@@ -103,8 +103,11 @@ html[lang=en] .hero h1{font-size:clamp(50px,6.15vw,86px)}
 .detail{color:var(--muted);font-size:14px;line-height:1.75;margin:4px 0}
 .experience-duties{list-style:disc;margin:15px 0 0;padding-left:19px;color:var(--muted);font-size:14px;line-height:1.75;display:grid;gap:8px}
 .experience-duties li::marker{color:var(--accent)}
-.education-grid,.credential-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.education-card,.credential-card{padding:25px;background:var(--white);border:1px solid var(--line);border-radius:8px}
+.education-grid,.credential-grid,.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.education-card,.credential-card,.skill-card{padding:25px;background:var(--white);border:1px solid var(--line);border-radius:8px}
+.skill-card h3{margin:0 0 15px;font-size:18px;line-height:1.45;font-weight:720;letter-spacing:-.02em}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.skill-tags .tag{font-size:12px;padding:6px 10px;max-width:100%;overflow-wrap:anywhere}
 .degree{color:var(--blue);font-weight:700;font-size:12px;margin:9px 0 4px}
 .edu-subject{border-top:1px solid var(--line);margin-top:17px;padding-top:13px;color:#455a64;font-size:13px}
 .subheading{margin:31px 0 13px;font-size:18px;font-weight:720;letter-spacing:-.02em}
@@ -148,7 +151,7 @@ html[lang=en] .hero h1{font-size:clamp(50px,6.15vw,86px)}
   .paper-body{padding:20px}
   .paper-body h3,.education-card h3{font-size:19px}
   .split-section{display:block}
-  .education-grid,.credential-grid{grid-template-columns:1fr}
+  .education-grid,.credential-grid,.skills-grid{grid-template-columns:1fr}
   .contact{display:block}
   .contact-links{margin-top:20px}
   .footer-inner{padding:18px 0;justify-content:flex-start;gap:9px 19px}

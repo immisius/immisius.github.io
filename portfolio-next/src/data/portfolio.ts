@@ -46,9 +46,15 @@ export const experience = [
     {ja:"データ分析基盤・BIを活用したKPIモニタリングと可視化",en:"KPI monitoring and visualization using analytics platforms and business intelligence tools"},
   ]},
 ];
+export const skills = [
+  {name:{ja:"マーケティングサイエンス",en:"Marketing Science"},items:[{ja:"EBM",en:"EBM"},{ja:"LTV",en:"LTV"},{ja:"MMM",en:"MMM"},{ja:"マーケティング効果測定",en:"Marketing effectiveness measurement"},{ja:"配信最適化",en:"Campaign delivery optimization"}]},
+  {name:{ja:"統計・データサイエンス",en:"Statistics & Data Science"},items:[{ja:"因果推論",en:"Causal inference"},{ja:"実験設計",en:"Experimental design"},{ja:"時系列分析",en:"Time-series analysis"},{ja:"統計モデリング",en:"Statistical modeling"},{ja:"機械学習",en:"Machine learning"}]},
+  {name:{ja:"人工知能",en:"Artificial Intelligence"},items:[{ja:"NLP",en:"NLP"},{ja:"LLM",en:"LLM"},{ja:"マルチモーダルAI",en:"Multimodal AI"},{ja:"深層学習",en:"Deep learning"}]},
+  {name:{ja:"データエンジニアリング・分析",en:"Data Engineering & Analytics"},items:[{ja:"Python",en:"Python"},{ja:"SQL",en:"SQL"},{ja:"BI",en:"BI"},{ja:"データ可視化",en:"Data visualization"}]},
+];
 export const education = [
-  {period:'2023 – 2025',degree:{ja:'修士課程修了',en:'Master’s program completed'}, school:{ja:'東京科学大学（旧 東京工業大学）',en:'Institute of Science Tokyo (formerly Tokyo Tech)'}, detail:{ja:'情報理工学院 情報工学系 知能情報コース / 岡崎研究室',en:'School of Computing, Computer Science, Artificial Intelligence / Okazaki Laboratory'}, subject:{ja:'自然言語処理・マルチモーダルAI・広告画像とコピーの評価',en:'NLP, multimodal AI, and evaluation of advertising images and copy'}},
-  {period:'2019 – 2023',degree:{ja:'学士課程卒業',en:'Bachelor’s program completed'}, school:{ja:'東京工業大学',en:'Tokyo Institute of Technology'}, detail:{ja:'情報理工学院 情報工学系 / 岡崎研究室',en:'School of Computing, Computer Science / Okazaki Laboratory'}, subject:{ja:'機械学習・自然言語処理・画像キャプション生成',en:'Machine learning, NLP, and image captioning'}},
+  {period:'2023 – 2025',degree:{ja:'修士（工学）',en:'Master of Engineering'}, school:{ja:'東京科学大学（旧 東京工業大学）',en:'Institute of Science Tokyo (formerly Tokyo Tech)'}, detail:{ja:'情報理工学院 情報工学系 知能情報コース / 岡崎研究室',en:'School of Computing, Computer Science, Artificial Intelligence / Okazaki Laboratory'}, subject:{ja:'自然言語処理・マルチモーダルAI・広告画像とコピーの評価',en:'NLP, multimodal AI, and evaluation of advertising images and copy'}},
+  {period:'2019 – 2023',degree:{ja:'学士（工学）',en:'Bachelor of Engineering'}, school:{ja:'東京工業大学',en:'Tokyo Institute of Technology'}, detail:{ja:'情報理工学院 情報工学系 / 岡崎研究室',en:'School of Computing, Computer Science / Okazaki Laboratory'}, subject:{ja:'機械学習・自然言語処理・画像キャプション生成',en:'Machine learning, NLP, and image captioning'}},
 ];
 export const credentials = [
   {name:{ja:"統計検定 準1級",en:"Statistics Certification, Grade Pre-1"},value:{ja:"合格",en:"Passed"},issuer:{ja:"統計検定",en:"Japan Statistical Society Certificate"}},

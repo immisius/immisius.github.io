@@ -31,7 +31,14 @@ with sync_playwright() as p:
         assert page.get_by_text('エビデンスに基づくマーケティング（EBM）の考え方を活用した戦略立案',exact=True).is_visible()
         assert page.get_by_text('統計モデルに基づく顧客生涯価値（LTV）の算出、LTVを指標とした効果測定およびLTV向上に向けた戦略立案',exact=True).is_visible()
         assert page.get_by_text('顧客特性や施策への反応を踏まえた配信戦略最適化アルゴリズムの設計',exact=True).is_visible()
-        assert page.get_by_text('修士課程修了',exact=True).is_visible()
+        assert page.get_by_text('修士（工学）',exact=True).is_visible()
+        assert page.get_by_text('学士（工学）',exact=True).is_visible()
+        assert page.locator('.skill-card').count()==4
+        assert page.locator('.skill-tags li').count()==18
+        assert page.locator('#skills').get_by_text('マーケティングサイエンス',exact=True).is_visible()
+        assert page.locator('#skills [data-language=ja]').get_by_text('MMM',exact=True).is_visible()
+        assert page.locator('#skills [data-language=ja]').get_by_text('SQL',exact=True).is_visible()
+        assert 'SDM' not in page.locator('body').inner_text()
         assert page.get_by_text('バナー広告における画像と広告コピーの評価ベンチマーク構築',exact=True).is_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path=f'/tmp/portfolio-{label}.png',full_page=True)
@@ -39,12 +46,18 @@ with sync_playwright() as p:
         assert page.locator('html').get_attribute('lang')=='en'
         assert page.get_by_text('Building a benchmark for evaluating banner images and advertising copy',exact=True).is_visible()
         assert page.get_by_text('MUFG Bank',exact=True).is_visible()
+        assert page.get_by_text('Master of Engineering',exact=True).is_visible()
+        assert page.get_by_text('Bachelor of Engineering',exact=True).is_visible()
+        assert page.locator('#skills').get_by_text('Marketing Science',exact=True).is_visible()
+        assert page.locator('#skills').get_by_text('Campaign delivery optimization',exact=True).is_visible()
         assert page.get_by_text('Statistics Certification – Data Science Expert',exact=True).is_visible()
         assert page.get_by_text('Marketing strategy development informed by evidence-based marketing (EBM)',exact=True).is_visible()
         assert page.get_by_text('Estimating customer lifetime value (LTV) using statistical models, measuring effectiveness using LTV, and developing strategies to increase LTV',exact=True).is_visible()
         assert page.get_by_text('Designing algorithms to optimize campaign delivery strategies based on customer characteristics and campaign response',exact=True).is_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path=f'/tmp/portfolio-{label}-en.png',full_page=True)
+        page.locator('nav').get_by_role('link',name='Skills',exact=True).click()
+        assert page.evaluate('location.hash')=='#skills'
         page.locator('nav').get_by_role('link',name='Education',exact=True).click()
         assert page.evaluate('location.hash')=='#education'
         page.get_by_role('button',name='JA',exact=True).click()
