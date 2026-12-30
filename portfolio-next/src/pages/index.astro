@@ -1,12 +1,13 @@
 ---
 import '../styles/global.css';
 import T from '../components/T.astro';
-import {profile,publications,experience,skills,education,credentials,competition,hobbies} from '../data/portfolio';
+import {profile,publications,experience,skills,education,credentials,competition,hobbies,studyMaterials} from '../data/portfolio';
 const nav = [
-  {id:'research',ja:'研究業績',en:'Research'},
-  {id:'experience',ja:'職歴',en:'Experience'},
   {id:'skills',ja:'スキル',en:'Skills'},
-  {id:'education',ja:'学歴・資格',en:'Education'},
+  {id:'career',ja:'経歴',en:'Career'},
+  {id:'credentials',ja:'資格',en:'Credentials'},
+  {id:'research',ja:'研究業績',en:'Research'},
+  {id:'materials',ja:'勉強会資料',en:'Materials'},
   {id:'hobbies',ja:'趣味',en:'Hobbies'},
 ];
 ---
@@ -48,7 +49,7 @@ const nav = [
       <p class="hero-intro"><T ja={profile.intro.ja} en={profile.intro.en}/></p>
       <a class="hero-fan" href="#hobbies"><span class="fan-marker" aria-hidden="true"></span><T ja={hobbies.hero.ja} en={hobbies.hero.en}/><span aria-hidden="true">↘</span></a>
       <div class="hero-actions">
-        <a class="primary-button" href="#research"><T ja="研究業績を見る" en="Explore research"/> <span aria-hidden="true">↓</span></a>
+        <a class="primary-button" href="#skills"><T ja="専門スキルを見る" en="Explore skills"/> <span aria-hidden="true">↓</span></a>
         <a class="outline-button" href={profile.links[0].url} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -62,6 +63,64 @@ const nav = [
       </div>
       <div class="focus-footer"><T ja="関心領域" en="Areas of interest"/><div class="tags">{profile.interests.map(i=><span class="tag"><T ja={i.ja} en={i.en}/></span>)}</div></div>
     </aside>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="section-intro"><h2><T ja="専門領域・スキル" en="Expertise & skills"/></h2></div>
+    <div class="skills-grid">
+      {skills.map(g=><article class="skill-card">
+        <h3><T ja={g.name.ja} en={g.name.en}/></h3>
+        <ul class="skill-tags">{g.items.map(i=><li class="tag"><T ja={i.ja} en={i.en}/></li>)}</ul>
+      </article>)}
+    </div>
+  </section>
+
+  <section id="career" class="section split-section career-section">
+    <div class="section-intro">
+      <p class="eyebrow">CAREER & EDUCATION</p>
+      <h2><T ja="経歴" en="Career & education"/></h2>
+    </div>
+    <div class="career-groups">
+      <div id="experience" class="career-group">
+        <h3 class="career-subheading"><T ja="職歴" en="Professional experience"/></h3>
+        <div class="timeline">
+          {experience.map(e=><article class="timeline-item">
+            <div class:list={['timeline-node', {current:e.current}]} aria-hidden="true"></div>
+            <p class="period"><T ja={e.period.ja} en={e.period.en}/></p>
+            <h4><T ja={e.name.ja} en={e.name.en}/></h4>
+            <p class="role"><T ja={e.role.ja} en={e.role.en}/></p>
+            <p class="detail"><T ja={e.description.ja} en={e.description.en}/></p>
+            <ul class="experience-duties">{e.duties.map(d=><li><T ja={d.ja} en={d.en}/></li>)}</ul>
+          </article>)}
+        </div>
+      </div>
+      <div id="education" class="career-group">
+        <h3 class="career-subheading"><T ja="学歴" en="Education"/></h3>
+        <div class="timeline">
+          {education.map(e=><article class="timeline-item education-item">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <p class="period">{e.period}</p>
+            <h4><T ja={e.school.ja} en={e.school.en}/></h4>
+            <p class="role"><T ja={e.degree.ja} en={e.degree.en}/></p>
+            <p class="detail"><T ja={e.detail.ja} en={e.detail.en}/></p>
+            <p class="education-subject"><T ja={e.subject.ja} en={e.subject.en}/></p>
+          </article>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="credentials" class="section">
+    <div class="section-intro"><p class="eyebrow">CREDENTIALS</p><h2><T ja="資格・修了実績" en="Certifications & training"/></h2></div>
+    <div class="credential-grid">
+      {credentials.map(c=><article class="credential-card">
+        <h3><T ja={c.name.ja} en={c.name.en}/></h3>
+        {c.value && <div class="credential-value">{typeof c.value==='string'?c.value:<T ja={c.value.ja} en={c.value.en}/>}</div>}
+        <p><T ja={c.issuer.ja} en={c.issuer.en}/></p>
+      </article>)}
+    </div>
+    <h3 class="subheading"><T ja="競技プログラミング・機械学習コンペ" en="Coding & machine learning competitions"/></h3>
+    <div class="competition-links">{competition.map(c=><a href={c.url} target="_blank" rel="noopener noreferrer">{c.label} <span aria-hidden="true">↗</span></a>)}</div>
   </section>
 
   <section id="research" class="section">
@@ -85,55 +144,15 @@ const nav = [
     <a class="text-link mt-5 inline-flex" href="https://www.nlp.comp.isct.ac.jp/publications.ja.html" target="_blank" rel="noopener noreferrer"><T ja="岡崎研究室の研究業績一覧" en="Okazaki Lab publications"/> <span aria-hidden="true">↗</span></a>
   </section>
 
-  <section id="experience" class="section split-section">
-    <div class="section-intro">
-      <p class="eyebrow">EXPERIENCE</p>
-      <h2><T ja="職歴" en="Experience"/></h2>
-      <p><T ja="金融分野でのデータマーケティング実務。" en="Professional experience in financial-sector data marketing."/></p>
-    </div>
-    <div class="timeline">
-      {experience.map(e=><article class="timeline-item">
-        <div class:list={['timeline-node', {current:e.current}]} aria-hidden="true"></div>
-        <p class="period"><T ja={e.period.ja} en={e.period.en}/></p>
-        <h3><T ja={e.name.ja} en={e.name.en}/></h3>
-        <p class="role"><T ja={e.role.ja} en={e.role.en}/></p>
-        <p class="detail"><T ja={e.description.ja} en={e.description.en}/></p>
-        <ul class="experience-duties">{e.duties.map(d=><li><T ja={d.ja} en={d.en}/></li>)}</ul>
-      </article>)}
-    </div>
-  </section>
-
-  <section id="skills" class="section">
-    <div class="section-intro"><h2><T ja="専門領域・スキル" en="Expertise & skills"/></h2></div>
-    <div class="skills-grid">
-      {skills.map(g=><article class="skill-card">
-        <h3><T ja={g.name.ja} en={g.name.en}/></h3>
-        <ul class="skill-tags">{g.items.map(i=><li class="tag"><T ja={i.ja} en={i.en}/></li>)}</ul>
-      </article>)}
-    </div>
-  </section>
-
-  <section id="education" class="section">
-    <div class="section-intro"><p class="eyebrow">EDUCATION & CREDENTIALS</p><h2><T ja="学歴・資格" en="Education & credentials"/></h2><p><T ja="情報工学・人工知能を中心とした学びと、継続的なスキル習得。" en="Training in computer science and artificial intelligence, and ongoing learning."/></p></div>
-    <div class="education-grid">
-      {education.map(e=><article class="education-card">
-        <p class="period">{e.period}</p>
-        <p class="degree"><T ja={e.degree.ja} en={e.degree.en}/></p>
-        <h3><T ja={e.school.ja} en={e.school.en}/></h3>
-        <p class="detail"><T ja={e.detail.ja} en={e.detail.en}/></p>
-        <div class="edu-subject"><T ja={e.subject.ja} en={e.subject.en}/></div>
-      </article>)}
-    </div>
-    <h3 class="subheading"><T ja="資格・修了実績" en="Certifications & training"/></h3>
-    <div class="credential-grid">
-      {credentials.map(c=><article class="credential-card">
-        <h4><T ja={c.name.ja} en={c.name.en}/></h4>
-        {c.value && <div class="credential-value">{typeof c.value==='string'?c.value:<T ja={c.value.ja} en={c.value.en}/>}</div>}
-        <p><T ja={c.issuer.ja} en={c.issuer.en}/></p>
-      </article>)}
-    </div>
-    <h3 class="subheading"><T ja="競技プログラミング・機械学習コンペ" en="Coding & machine learning competitions"/></h3>
-    <div class="competition-links">{competition.map(c=><a href={c.url} target="_blank" rel="noopener noreferrer">{c.label} <span aria-hidden="true">↗</span></a>)}</div>
+  <section id="materials" class="section">
+    <div class="section-intro"><p class="eyebrow">STUDY MATERIALS</p><h2><T ja="勉強会資料" en="Study materials"/></h2></div>
+    {studyMaterials.length === 0 ? <p class="material-empty"><T ja="公開資料はまだありません。" en="No materials have been published yet."/></p> :
+      <div class="material-list">{studyMaterials.map(m=><article class="material-card">
+        <div><p class="period">{m.date}{m.format && ` / ${m.format}`}</p><h3><T ja={m.title.ja} en={m.title.en}/></h3>
+          {m.description && <p class="detail"><T ja={m.description.ja} en={m.description.en}/></p>}
+        </div>
+        <a class="outline-button" href={m.url} target="_blank" rel="noopener noreferrer"><T ja="資料を開く" en="Open material"/> <span aria-hidden="true">↗</span></a>
+      </article>)}</div>}
   </section>
 
   <section id="hobbies" class="section hobbies-section">

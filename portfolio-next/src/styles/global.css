@@ -43,7 +43,9 @@ button{font:inherit;cursor:pointer}
 .header-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{font-size:20px;letter-spacing:-.065em;font-weight:760;white-space:nowrap}
 .brand-dot{color:var(--orange-deep);font-size:27px;line-height:0}
-.desktop-nav{display:flex;gap:23px;align-items:center;font-size:13px;font-weight:600;white-space:nowrap}
+.desktop-nav{display:flex;gap:21px;align-items:center;font-size:13px;font-weight:600;white-space:nowrap;min-width:0;overflow-x:auto;padding:6px 4px}
+.desktop-nav a{flex:none}
+.brand,.language{flex-shrink:0}
 .desktop-nav a:hover,.text-link:hover{color:var(--orange-deep);text-decoration:underline;text-underline-offset:5px}
 .language{display:flex;align-items:center;background:var(--navy-soft);padding:4px;border-radius:7px;gap:2px}
 .language button{font-size:12px;font-weight:750;padding:4px 12px;border:0;border-radius:4px;color:var(--muted)}
@@ -97,13 +99,18 @@ html[lang=en] .hero h1{font-size:clamp(50px,6.15vw,86px)}
 .citation{font-size:12px;color:var(--muted);margin:0 0 14px}
 .text-link{display:inline-flex;gap:10px;align-items:center;color:var(--orange-deep);font-size:13px;font-weight:730}
 .split-section{display:grid;grid-template-columns:1fr 1.8fr;gap:48px}
+.career-groups{min-width:0}
+.career-group{scroll-margin-top:105px}
+.career-group + .career-group{margin-top:35px}
+.career-subheading{font-size:18px;font-weight:740;color:var(--navy);margin:0 0 18px}
+.education-subject{color:var(--muted);font-size:13px;margin:8px 0 0}
 .timeline{margin-left:8px;border-left:1px solid #d6bfae;padding:0 0 0 27px}
 .timeline-item{position:relative;padding:0 0 29px}
 .timeline-item:last-child{padding-bottom:0}
 .timeline-node{position:absolute;left:-34px;top:5px;width:13px;height:13px;background:var(--bg);border:2px solid #9c8371;border-radius:50%}
 .timeline-node.current{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px #ffe6cf}
 .period{font-size:12px;font-weight:680;color:var(--orange-deep);margin:0 0 3px;font-variant-numeric:tabular-nums}
-.timeline h3{font-size:23px;margin:0;line-height:1.4;font-weight:730;letter-spacing:-.025em}
+.timeline h4{font-size:23px;margin:0;line-height:1.4;font-weight:730;letter-spacing:-.025em}
 .role{font-size:14px;font-weight:600;margin:4px 0;color:#344762}
 .detail{color:var(--muted);font-size:14px;line-height:1.75;margin:4px 0}
 .experience-duties{list-style:disc;margin:15px 0 0;padding-left:19px;color:var(--muted);font-size:14px;line-height:1.75;display:grid;gap:8px}
@@ -116,12 +123,18 @@ html[lang=en] .hero h1{font-size:clamp(50px,6.15vw,86px)}
 .degree{color:var(--orange-deep);font-weight:700;font-size:12px;margin:9px 0 4px}
 .edu-subject{border-top:1px solid var(--line);margin-top:17px;padding-top:13px;color:#45546a;font-size:13px}
 .subheading{margin:31px 0 13px;font-size:18px;font-weight:720;letter-spacing:-.02em}
-.credential-card h4{margin:0 0 7px;overflow-wrap:anywhere;font-size:15px;font-weight:650}
+.credential-card h3{margin:0 0 7px;overflow-wrap:anywhere;font-size:15px;font-weight:650}
 .credential-value{font-size:38px;font-weight:760;letter-spacing:-.06em;color:var(--navy);line-height:1.2}
 .credential-card p{margin:9px 0 0;font-size:12px;color:var(--muted)}
 .competition-links{display:flex;flex-wrap:wrap;gap:10px}
 .competition-links a{background:var(--white);border:1px solid var(--line);border-radius:5px;padding:8px 15px;font-size:13px;font-weight:650;display:inline-flex;gap:12px;align-items:center}
 .competition-links a:hover{background:var(--orange-soft)}
+/* Study materials: currently empty; cards appear when public links are added. */
+.material-empty{margin:0;background:var(--white);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:23px 25px;font-size:14px}
+.material-list{display:grid;gap:14px}
+.material-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 25px;border:1px solid var(--line);background:var(--white);border-radius:8px;min-width:0}
+.material-card h3{font-size:18px;font-weight:730;margin:0;overflow-wrap:anywhere}
+.material-card .outline-button{flex:none}
 /* Original personal palette and fan feature; no club marks or artwork. */
 .hobby-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:stretch}
 .fan-card{position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:270px;background:radial-gradient(circle at 100% 0%,transparent 0 80px,#12233d14 81px 122px,transparent 123px),linear-gradient(118deg,var(--orange) 0%,#ffae63 100%);border:1px solid #eb7427;border-radius:10px;padding:35px;color:var(--navy);isolation:isolate}
@@ -148,11 +161,17 @@ html[lang=en] .hero h1{font-size:clamp(50px,6.15vw,86px)}
   .desktop-nav{gap:15px}
   .split-section{gap:25px}
 }
+@media(max-width:760px){
+  .header-inner{height:auto;min-height:65px;flex-wrap:wrap;gap:0;padding-top:11px}
+  .language{margin-left:auto}
+  .desktop-nav{order:3;flex-basis:100%;justify-content:space-between;gap:12px;padding:11px 4px;font-size:12px}
+  .hero,.section,.career-group{scroll-margin-top:115px}
+}
 @media(max-width:680px){
   .shell{width:calc(100% - 36px)}
   .header-inner{height:auto;min-height:65px;flex-wrap:wrap;gap:0;padding-top:11px}
   .brand{font-size:18px}.language{margin-left:auto}
-  .desktop-nav{order:3;flex-basis:100%;justify-content:space-between;gap:10px;padding:11px 0;font-size:12px;overflow-x:auto}
+  .desktop-nav{gap:10px;padding:11px 3px}
   .hero{grid-template-columns:1fr;gap:30px;padding:39px 0 41px;scroll-margin-top:115px}
   .hero h1{font-size:58px}
   html[lang=en] .hero h1{font-size:51px}
@@ -170,6 +189,7 @@ html[lang=en] .hero h1{font-size:clamp(50px,6.15vw,86px)}
   .paper-body{padding:20px}
   .paper-body h3,.education-card h3{font-size:19px}
   .split-section{display:block}
+  .material-card{align-items:flex-start;flex-direction:column}
   .education-grid,.credential-grid,.skills-grid{grid-template-columns:1fr}
   .hobby-grid{grid-template-columns:1fr}
   .fan-card{min-height:210px;padding:25px 25px 26px}

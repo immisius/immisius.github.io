@@ -60,6 +60,7 @@ export const credentials = [
   {name:{ja:"統計検定 準1級",en:"Statistics Certification, Grade Pre-1"},issuer:{ja:"統計検定",en:"Japan Statistical Society Certificate"}},
   {name:{ja:"統計検定 データサイエンスエキスパート（DSエキスパート）",en:"Statistics Certification – Data Science Expert"},issuer:{ja:"統計検定",en:"Japan Statistical Society Certificate"}},
   {name:{ja:"G検定",en:"JDLA Deep Learning for GENERAL"},issuer:{ja:"日本ディープラーニング協会 / 2025年第6回",en:"JDLA / 2025, Session 6"}},
+  {name:{ja:'応用情報技術者試験（AP）',en:'Applied Information Technology Engineer Examination (AP)'},issuer:{ja:'情報処理推進機構（IPA）',en:'Information-technology Promotion Agency, Japan (IPA)'}},
   {name:{ja:'TOEIC L&R',en:'TOEIC L&R'},value:'865',issuer:{ja:'ETS / 公開済みスコア',en:'ETS / Previously reported score'}},
   {name:{ja:'深層生成モデルサマースクール',en:'Deep Generative Models Summer School'},value:{ja:'修了',en:'Completed'},issuer:{ja:'東京大学 松尾研究室',en:'Matsuo Lab, The University of Tokyo'}},
 ];
@@ -77,3 +78,13 @@ export const hobbies = {
     {name:{ja:'F1観戦',en:'Formula 1'},description:{ja:'モータースポーツ観戦も趣味の一つです。',en:'I also enjoy watching motorsport.'}},
   ],
 };
+
+// Add only materials explicitly approved for public distribution.
+export type StudyMaterial = {
+  date: string;
+  title: { ja: string; en: string };
+  description?: { ja: string; en: string };
+  url: string;
+  format?: string;
+};
+export const studyMaterials: StudyMaterial[] = [];
