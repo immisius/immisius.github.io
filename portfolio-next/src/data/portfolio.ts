@@ -57,9 +57,9 @@ export const education = [
   {period:'2019 – 2023',degree:{ja:'学士（工学）',en:'Bachelor of Engineering'}, school:{ja:'東京工業大学',en:'Tokyo Institute of Technology'}, detail:{ja:'情報理工学院 情報工学系 / 岡崎研究室',en:'School of Computing, Computer Science / Okazaki Laboratory'}, subject:{ja:'機械学習・自然言語処理・画像キャプション生成',en:'Machine learning, NLP, and image captioning'}},
 ];
 export const credentials = [
-  {name:{ja:"統計検定 準1級",en:"Statistics Certification, Grade Pre-1"},value:{ja:"合格",en:"Passed"},issuer:{ja:"統計検定",en:"Japan Statistical Society Certificate"}},
-  {name:{ja:"統計検定 データサイエンスエキスパート（DSエキスパート）",en:"Statistics Certification – Data Science Expert"},value:{ja:"合格",en:"Passed"},issuer:{ja:"統計検定",en:"Japan Statistical Society Certificate"}},
-  {name:{ja:"G検定",en:"JDLA Deep Learning for GENERAL"},value:{ja:"合格",en:"Passed"},issuer:{ja:"日本ディープラーニング協会 / 2025年第6回",en:"JDLA / 2025, Session 6"}},
+  {name:{ja:"統計検定 準1級",en:"Statistics Certification, Grade Pre-1"},issuer:{ja:"統計検定",en:"Japan Statistical Society Certificate"}},
+  {name:{ja:"統計検定 データサイエンスエキスパート（DSエキスパート）",en:"Statistics Certification – Data Science Expert"},issuer:{ja:"統計検定",en:"Japan Statistical Society Certificate"}},
+  {name:{ja:"G検定",en:"JDLA Deep Learning for GENERAL"},issuer:{ja:"日本ディープラーニング協会 / 2025年第6回",en:"JDLA / 2025, Session 6"}},
   {name:{ja:'TOEIC L&R',en:'TOEIC L&R'},value:'865',issuer:{ja:'ETS / 公開済みスコア',en:'ETS / Previously reported score'}},
   {name:{ja:'深層生成モデルサマースクール',en:'Deep Generative Models Summer School'},value:{ja:'修了',en:'Completed'},issuer:{ja:'東京大学 松尾研究室',en:'Matsuo Lab, The University of Tokyo'}},
 ];

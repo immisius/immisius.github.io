@@ -126,7 +126,7 @@ const nav = [
     <div class="credential-grid">
       {credentials.map(c=><article class="credential-card">
         <h4><T ja={c.name.ja} en={c.name.en}/></h4>
-        <div class="credential-value">{typeof c.value==='string'?c.value:<T ja={c.value.ja} en={c.value.en}/>}</div>
+        {c.value && <div class="credential-value">{typeof c.value==='string'?c.value:<T ja={c.value.ja} en={c.value.en}/>}</div>}
         <p><T ja={c.issuer.ja} en={c.issuer.en}/></p>
       </article>)}
     </div>

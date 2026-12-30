@@ -16,6 +16,10 @@ with sync_playwright() as p:
         assert page.locator('.paper').count()==2
         assert page.get_by_text('三菱UFJ銀行',exact=True).is_visible()
         assert page.locator('.credential-card').count()==5
+        assert page.locator('.credential-value').count()==2
+        assert page.locator('.credential-card').get_by_text('合格',exact=True).count()==0
+        assert page.get_by_text('865',exact=True).is_visible()
+        assert page.get_by_text('修了',exact=True).is_visible()
         assert page.get_by_text('統計検定 準1級',exact=True).is_visible()
         assert page.get_by_text('統計検定 データサイエンスエキスパート（DSエキスパート）',exact=True).is_visible()
         assert page.get_by_text('G検定',exact=True).is_visible()
@@ -51,6 +55,9 @@ with sync_playwright() as p:
         assert page.locator('#skills').get_by_text('Marketing Science',exact=True).is_visible()
         assert page.locator('#skills').get_by_text('Campaign delivery optimization',exact=True).is_visible()
         assert page.get_by_text('Statistics Certification – Data Science Expert',exact=True).is_visible()
+        assert page.locator('.credential-card').get_by_text('Passed',exact=True).count()==0
+        assert page.get_by_text('Completed',exact=True).is_visible()
+        assert page.get_by_text('865',exact=True).is_visible()
         assert page.get_by_text('Marketing strategy development informed by evidence-based marketing (EBM)',exact=True).is_visible()
         assert page.get_by_text('Estimating customer lifetime value (LTV) using statistical models, measuring effectiveness using LTV, and developing strategies to increase LTV',exact=True).is_visible()
         assert page.get_by_text('Designing algorithms to optimize campaign delivery strategies based on customer characteristics and campaign response',exact=True).is_visible()
