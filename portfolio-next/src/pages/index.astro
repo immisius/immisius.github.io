@@ -1,12 +1,13 @@
 ---
 import '../styles/global.css';
 import T from '../components/T.astro';
-import {profile,publications,experience,skills,education,credentials,competition} from '../data/portfolio';
+import {profile,publications,experience,skills,education,credentials,competition,hobbies} from '../data/portfolio';
 const nav = [
   {id:'research',ja:'研究業績',en:'Research'},
   {id:'experience',ja:'職歴',en:'Experience'},
   {id:'skills',ja:'スキル',en:'Skills'},
   {id:'education',ja:'学歴・資格',en:'Education'},
+  {id:'hobbies',ja:'趣味',en:'Hobbies'},
 ];
 ---
 <!doctype html>
@@ -15,7 +16,7 @@ const nav = [
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="遠藤洸亮のポートフォリオ。データマーケティング、自然言語処理、マルチモーダルAIの研究と実務。" />
-<meta name="theme-color" content="#f7f8f8" />
+<meta name="theme-color" content="#fff9f3" />
 <link rel="canonical" href="https://immisius.github.io/" />
 <title>遠藤 洸亮 | Kosuke Endo</title>
 <meta property="og:title" content="Kosuke Endo | Portfolio" />
@@ -45,6 +46,7 @@ const nav = [
       <p class="hero-name"><T ja="Kosuke Endo" en="遠藤 洸亮"/> <span class="slash">/</span> immisius</p>
       <p class="hero-claim"><T ja={profile.short.ja} en={profile.short.en}/></p>
       <p class="hero-intro"><T ja={profile.intro.ja} en={profile.intro.en}/></p>
+      <a class="hero-fan" href="#hobbies"><span class="fan-marker" aria-hidden="true"></span><T ja={hobbies.hero.ja} en={hobbies.hero.en}/><span aria-hidden="true">↘</span></a>
       <div class="hero-actions">
         <a class="primary-button" href="#research"><T ja="研究業績を見る" en="Explore research"/> <span aria-hidden="true">↓</span></a>
         <a class="outline-button" href={profile.links[0].url} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -132,6 +134,23 @@ const nav = [
     </div>
     <h3 class="subheading"><T ja="競技プログラミング・機械学習コンペ" en="Coding & machine learning competitions"/></h3>
     <div class="competition-links">{competition.map(c=><a href={c.url} target="_blank" rel="noopener noreferrer">{c.label} <span aria-hidden="true">↗</span></a>)}</div>
+  </section>
+
+  <section id="hobbies" class="section hobbies-section">
+    <div class="section-intro"><p class="eyebrow">BEYOND WORK</p><h2><T ja="趣味" en="Hobbies"/></h2></div>
+    <div class="hobby-grid">
+      <article class="fan-card">
+        <div class="fan-content">
+          <p class="fan-label"><T ja="応援しているクラブ" en="My football club"/></p>
+          <h3><T ja={hobbies.club.ja} en={hobbies.club.en}/></h3>
+          <p class="fan-description"><T ja={hobbies.fanDescription.ja} en={hobbies.fanDescription.en}/></p>
+        </div>
+      </article>
+      <div class="hobby-list">{hobbies.other.map(h=><article class="hobby-card">
+        <h3><T ja={h.name.ja} en={h.name.en}/></h3>
+        <p><T ja={h.description.ja} en={h.description.en}/></p>
+      </article>)}</div>
+    </div>
   </section>
 
   <section class="contact section" id="contact">
