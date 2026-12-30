@@ -67,3 +67,13 @@ export const competition = [
   {label:'AtCoder',url:'https://atcoder.jp/users/immisius'},
   {label:'Kaggle',url:'https://www.kaggle.com/immisius'},
 ];
+
+export const hobbies = {
+  hero: {ja:'大宮アルディージャ サポーター',en:'Omiya Ardija supporter'},
+  club: {ja:'大宮アルディージャ',en:'Omiya Ardija'},
+  fanDescription: {ja:'大宮アルディージャを応援しています。サッカー観戦は、仕事や研究とはまた違う大切な楽しみです。',en:'I support Omiya Ardija. Watching football is an important part of my life beyond work and research.'},
+  other: [
+    {name:{ja:'サッカー・フットサル',en:'Football & futsal'},description:{ja:'観るだけでなく、自分でもプレーするのが好きです。',en:'I enjoy playing as well as watching the game.'}},
+    {name:{ja:'F1観戦',en:'Formula 1'},description:{ja:'モータースポーツ観戦も趣味の一つです。',en:'I also enjoy watching motorsport.'}},
+  ],
+};

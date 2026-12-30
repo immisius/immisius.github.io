@@ -16,6 +16,14 @@ with sync_playwright() as p:
         assert page.locator('.paper').count()==2
         assert page.get_by_text('三菱UFJ銀行',exact=True).is_visible()
         assert page.locator('.credential-card').count()==5
+        assert page.locator('#hobbies .fan-card').count()==1
+        assert page.locator('#hobbies').get_by_role('heading',name='大宮アルディージャ',exact=True).is_visible()
+        assert page.get_by_role('link',name='大宮アルディージャ サポーター',exact=True).is_visible()
+        assert page.locator('#hobbies').get_by_role('heading',name='サッカー・フットサル',exact=True).is_visible()
+        assert page.locator('#hobbies').get_by_role('heading',name='F1観戦',exact=True).is_visible()
+        assert page.locator('.primary-button').evaluate("el => getComputedStyle(el).backgroundColor") == 'rgb(247, 123, 40)'
+        assert page.locator('.fan-card').evaluate("el => getComputedStyle(el).backgroundImage").find('linear-gradient') >= 0
+        assert page.locator('.fan-card').evaluate("el => el.scrollWidth <= el.clientWidth")
         assert page.locator('.credential-value').count()==2
         assert page.locator('.credential-card').get_by_text('合格',exact=True).count()==0
         assert page.get_by_text('865',exact=True).is_visible()
@@ -55,6 +63,11 @@ with sync_playwright() as p:
         assert page.locator('#skills').get_by_text('Marketing Science',exact=True).is_visible()
         assert page.locator('#skills').get_by_text('Campaign delivery optimization',exact=True).is_visible()
         assert page.get_by_text('Statistics Certification – Data Science Expert',exact=True).is_visible()
+        assert page.locator('#hobbies').get_by_role('heading',name='Omiya Ardija',exact=True).is_visible()
+        assert page.get_by_role('link',name='Omiya Ardija supporter',exact=True).is_visible()
+        assert page.locator('#hobbies').get_by_role('heading',name='Football & futsal',exact=True).is_visible()
+        assert page.locator('#hobbies').get_by_role('heading',name='Formula 1',exact=True).is_visible()
+        assert page.locator('.fan-card').evaluate("el => el.scrollWidth <= el.clientWidth")
         assert page.locator('.credential-card').get_by_text('Passed',exact=True).count()==0
         assert page.get_by_text('Completed',exact=True).is_visible()
         assert page.get_by_text('865',exact=True).is_visible()
@@ -67,6 +80,8 @@ with sync_playwright() as p:
         assert page.evaluate('location.hash')=='#skills'
         page.locator('nav').get_by_role('link',name='Education',exact=True).click()
         assert page.evaluate('location.hash')=='#education'
+        page.locator('nav').get_by_role('link',name='Hobbies',exact=True).click()
+        assert page.evaluate('location.hash')=='#hobbies'
         page.get_by_role('button',name='JA',exact=True).click()
         assert page.locator('html').get_attribute('lang')=='ja'
         page.goto(file+'#/projects')
