@@ -1,0 +1,20 @@
+{
+  "name": "kosuke-endo-portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "build:pages": "npm run build && node scripts/sync-pages.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.4",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
